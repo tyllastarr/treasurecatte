@@ -2,53 +2,54 @@
 
 using System.Collections.ObjectModel;
 
-class Program
+class Program // Main class
 {
-    static NumberMatrix matrix = new NumberMatrix();
-    static int numClues = 0;
-    static int maxClues = 6;
-    static string[] clueList = new string[6];
-    static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63 });
-    static UiElement currentClues = new UiElement(6, 59, "CURRENT CLUES");
-    static UiElement possibleNumbers = new UiElement(9, 31, "POSSIBLE NUMBERS");
-    static UiElement controls = new UiElement(9, 40, "CONTROLS");
-    static UiElement percentDone = new UiElement(1, 13, "% TO OPEN");
-    static UiElement attempts = new UiElement(1, 13, "ATTEMPTS");
-    static bool exit = false;
-    static char inputChar;
-    static bool validInput;
-    static int inputInt;
+    // Variables
+    static NumberMatrix matrix = new NumberMatrix(); // Matrix of all the possibly numbers
+    static int numClues = 0; // Number of clues used
+    static int maxClues = 6; // Maximum number of clues
+    static string[] clueList = new string[6]; // List of clues
+    static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63 }); // List of maximum numbers for 100% completion, based on remaining clues
+    static UiElement currentClues = new UiElement(6, 59, "CURRENT CLUES"); // UI element for the current clues, including height, width, and title
+    static UiElement possibleNumbers = new UiElement(9, 31, "POSSIBLE NUMBERS"); // UI element for possible numbers, including height, width, and title
+    static UiElement controls = new UiElement(9, 40, "CONTROLS"); // UI element for controls, including height, width, and title
+    static UiElement percentDone = new UiElement(1, 13, "% TO OPEN"); // UI element for percent to open, including height, width, and title
+    static UiElement attempts = new UiElement(1, 13, "ATTEMPTS"); // UI element for number of attempts needed, including height, width, and title
+    static bool exit = false; // Should the program exit?
+    static char inputChar; // Character input from keyboard
+    static bool validInput; // Is the input valid?
+    static int inputInt; // Integer input from keyboard
 
 
     static void Odd(int digitPlace) // Odd digits are good, so mark evens as false
     {
         try
         {
-            if (clueList[maxClues - 1] == "")
+            if (clueList[maxClues - 1] == "") // Do we have a clue remaining?  If so, process the command
             {
-                switch (digitPlace)
+                switch (digitPlace) // Which digit is it?
                 {
-                    case 1:
-                        for (int i = 10; i <= 99; i++)
+                    case 1: // First digit
+                        for (int i = 10; i <= 99; i++) // Go through all numbers
                         {
-                            if (((i / 10) % 10) % 2 == 0)
+                            if (((i / 10) % 10) % 2 == 0) // Is first digit odd?
                             {
-                                matrix.SetPossible(i, false);
+                                matrix.SetPossible(i, false); // If so, mark false
                             }
                         }
-                        AddClue("The first digit is odd.");
+                        AddClue("The first digit is odd."); // Add the clue
                         break;
-                    case 2:
-                        for (int i = 10; i <= 99; i++)
+                    case 2: // Second digit
+                        for (int i = 10; i <= 99; i++) // Go through all numbers
                         {
-                            if ((i % 10) % 2 == 0)
+                            if ((i % 10) % 2 == 0) // Is second digit odd?
                             {
-                                matrix.SetPossible(i, false);
+                                matrix.SetPossible(i, false); // If so, mark false
                             }
                         }
-                        AddClue("The second digit is odd.");
+                        AddClue("The second digit is odd."); // Add the clue
                         break;
-                    default:
+                    default: // Error
                         throw new ArgumentOutOfRangeException("Error: Invalid digit placement.");
                 }
             }
@@ -64,31 +65,31 @@ class Program
     {
         try
         {
-            if (clueList[maxClues - 1] == "")
+            if (clueList[maxClues - 1] == "") // Do we have a clue remaining?  If so, process the command
             {
-                switch (digitPlace)
+                switch (digitPlace) // Which digit is it?
                 {
-                    case 1:
-                        for (int i = 10; i <= 99; i++)
+                    case 1: // First digit
+                        for (int i = 10; i <= 99; i++) // Go through all numbers
                         {
-                            if (((i / 10) % 10) % 2 == 1)
+                            if (((i / 10) % 10) % 2 == 1) // Is first digit even?
                             {
-                                matrix.SetPossible(i, false);
+                                matrix.SetPossible(i, false); // If so, mark false
                             }
                         }
-                        AddClue("The first digit is even.");
+                        AddClue("The first digit is even."); // Add the clue
                         break;
-                    case 2:
-                        for (int i = 10; i <= 99; i++)
+                    case 2: // Second digit
+                        for (int i = 10; i <= 99; i++) // Go through all numbers
                         {
-                            if ((i % 10) % 2 == 1)
+                            if ((i % 10) % 2 == 1) // Is second digit even?
                             {
-                                matrix.SetPossible(i, false);
+                                matrix.SetPossible(i, false); // If so, mark false
                             }
                         }
-                        AddClue("The second digit is even.");
+                        AddClue("The second digit is even."); // Add the clue
                         break;
-                    default:
+                    default: // Error
                         throw new ArgumentOutOfRangeException("Error: Invalid digit placement.");
                 }
             }
