@@ -21,7 +21,7 @@ class Program // Main class
     static int inputInt; // Integer input from keyboard
 
 
-    static void Odd(int digitPlace) // Odd digits are good, so mark evens as false
+    static void Odd(int digitPlace) // One of the two digits is odd
     {
         try
         {
@@ -61,7 +61,7 @@ class Program // Main class
     }
 
 
-    static void Even(int digitPlace) // Even digits are good, so mark odds as false
+    static void Even(int digitPlace) // One of the two digits is even
     {
         try
         {
@@ -100,11 +100,11 @@ class Program // Main class
         }
     }
 
-    static void BetweenNumbers(int lowerBound, int upperBound)
+    static void BetweenNumbers(int lowerBound, int upperBound) // The combination is between two numbers
     {
         try
         {
-            if (clueList[maxClues - 1] == "")
+            if (clueList[maxClues - 1] == "") // Do we have a clue remaining?  If so, process the command
             {
                 if (lowerBound < 10 || lowerBound > 99) // Check to see if lower bound is out of range
                 {
@@ -115,15 +115,15 @@ class Program // Main class
                     throw new ArgumentOutOfRangeException("Error: Upper bound must be between 10 and 99.");
                 }
 
-                for (int i = 10; i <= 99; i++)
+                for (int i = 10; i <= 99; i++) // Go through all numbers
                 {
-                    if (i <= lowerBound)
+                    if (i <= lowerBound) // Is it less than or equal to the lower bound?
                     {
-                        matrix.SetPossible(i, false);
+                        matrix.SetPossible(i, false); // If so, mark false
                     }
-                    if (i >= upperBound)
+                    if (i >= upperBound) // Is it greater than or equal to the upper bound?
                     {
-                        matrix.SetPossible(i, false);
+                        matrix.SetPossible(i, false); // If so, mark false
                     }
                 }
 
@@ -136,22 +136,22 @@ class Program // Main class
         }
     }
 
-    static void OneDigitIsNumber(int target)
+    static void OneDigitIsNumber(int target) // One of the digits is a specific number
     {
         try
         {
-            if (clueList[maxClues - 1] == "")
+            if (clueList[maxClues - 1] == "") // Do we have a clue remaining?  If so, process the command
             {
                 if (target < 0 || target > 9) // Out of range
                 {
                     throw new ArgumentOutOfRangeException("Error: Target number must be between 0 and 9.");
                 }
 
-                for (int i = 10; i <= 99; i++)
+                for (int i = 10; i <= 99; i++) // Go through all numbers
                 {
-                    if (((i / 10) % 10) != target && (i % 10) != target)
+                    if (((i / 10) % 10) != target && (i % 10) != target) // Is neither digit equal to the target?
                     {
-                        matrix.SetPossible(i, false);
+                        matrix.SetPossible(i, false); // If so, mark false
                     }
                 }
 
@@ -163,35 +163,35 @@ class Program // Main class
             Console.WriteLine(e.Message);
         }
     }
-    static void ThreeNumberSequence(int digitPlace, int target)
+    static void ThreeNumberSequence(int digitPlace, int target) // One of the digits is part of a three number sequence
     {
         try
         {
-            if (clueList[maxClues - 1] == "")
+            if (clueList[maxClues - 1] == "") // Do we have a clue remaining?  If so, process the command
             {
                 if (target < 0 || target > 7) // Out of range
                 {
                     throw new ArgumentOutOfRangeException("Error: Target number must be between 0 and 7.");
                 }
 
-                switch (digitPlace)
+                switch (digitPlace) // Which digit is it?
                 {
-                    case 1:
-                        for (int i = 10; i <= 99; i++)
+                    case 1: // First digit
+                        for (int i = 10; i <= 99; i++) // Go through all numbers
                         {
-                            if (((i / 10) % 10) != target && ((i / 10) % 10) != target + 1 && ((i / 10) % 10) != target + 2)
+                            if (((i / 10) % 10) != target && ((i / 10) % 10) != target + 1 && ((i / 10) % 10) != target + 2) // Is first digit part of the sequence?
                             {
-                                matrix.SetPossible(i, false);
+                                matrix.SetPossible(i, false); // If not, mark false
                             }
                         }
                         AddClue("The first digit is " + target + ", " + (target + 1) + ", or " + (target + 2) + ".");
                         break;
-                    case 2:
-                        for (int i = 10; i <= 99; i++)
+                    case 2: // Second digit
+                        for (int i = 10; i <= 99; i++) // Go through all numbers
                         {
-                            if ((i % 10) != target && (i % 10) != target + 1 && (i % 10) != target + 2)
+                            if ((i % 10) != target && (i % 10) != target + 1 && (i % 10) != target + 2) // Is second digit part of the sequence?
                             {
-                                matrix.SetPossible(i, false);
+                                matrix.SetPossible(i, false); // If not, mark false
                             }
                         }
                         AddClue("The second digit is " + target + ", " + (target + 1) + ", or " + (target + 2) + ".");
@@ -207,30 +207,30 @@ class Program // Main class
         }
     }
 
-    static void GuessResult(int direction, int guess)
+    static void GuessResult(int direction, int guess) // The result of a guess, either greater than or less than
     {
         try
         {
             switch(direction) // Positive means greater than, negative means less than.  Zero should return an error.
             {
-                case 0:
+                case 0: // Error
                     throw new ArgumentOutOfRangeException("Error: Direction value cannot be zero.");
-                case int i when i > 0:
-                    for (int j = 10; j <= 99; j++)
+                case int i when i > 0: // Greater than
+                    for (int j = 10; j <= 99; j++) // Go through all numbers
                     {
-                        if(j <= guess)
+                        if(j <= guess) // Is the number less than or equal to the guess?
                         {
-                            matrix.SetPossible(j, false);
+                            matrix.SetPossible(j, false); // If so, mark false
                         }
                     }
                     AddClue("The combination is greater than " + guess + ".");
                     break;
-                case int i when i < 0:
-                    for (int j = 10; j <= 99; j++)
+                case int i when i < 0: // Less than
+                    for (int j = 10; j <= 99; j++) // Go through all numbers
                     {
-                        if (j >= guess)
+                        if (j >= guess) // Is the number greater than or equal to the guess?
                         {
-                            matrix.SetPossible(j, false);
+                            matrix.SetPossible(j, false); // If so, mark false
                         }
                     }
                     AddClue("The combination is less than " + guess + ".");
