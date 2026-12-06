@@ -7,9 +7,9 @@ class Program
     static NumberMatrix matrix = new NumberMatrix();
     static int numClues = 0;
     static int maxClues = 6;
-    static string[] clueList = new string[6];
-    static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63 });
-    static UiElement currentClues = new UiElement(6, 59, "CURRENT CLUES");
+    static string[] clueList = new string[7];
+    static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63, 127 });
+    static UiElement currentClues = new UiElement(7, 59, "CURRENT CLUES");
     static UiElement possibleNumbers = new UiElement(9, 31, "POSSIBLE NUMBERS");
     static UiElement controls = new UiElement(9, 40, "CONTROLS");
     static UiElement percentDone = new UiElement(1, 13, "% TO OPEN");
@@ -210,6 +210,11 @@ class Program
     {
         try
         {
+            if (direction != 0 && numClues >= maxClues)
+            {
+                return;
+            }
+
             switch(direction) // Positive means greater than, negative means less than.  Zero should return an error.
             {
                 case 0:
@@ -427,7 +432,13 @@ class Program
             }
         }
 
-        double percent = (double)numFor100[maxClues - 1 - numClues] / count;
+        int attemptsRemaining = maxClues - numClues;
+        if (attemptsRemaining <= 0)
+        {
+            return 0;
+        }
+
+        double percent = (double)numFor100[attemptsRemaining - 1] / count;
 
         if (percent < 1)
         {
@@ -448,10 +459,7 @@ class Program
         if (numClues >= 0 && numClues < maxClues)
         {
             clueList[numClues] = newClue;
-            if (numClues < maxClues - 1)
-            {
-                numClues++;
-            }
+            numClues++;
         }
     }
 
@@ -462,13 +470,13 @@ class Program
             matrix.SetPossible(i, true);
         }
 
-        for(int i = 0; i < 6; i++)
+        for(int i = 0; i < 7; i++)
         {
             clueList[i] = "";
         }
 
         numClues = 0;
-        maxClues = FindTargetDigit(6, "How many attempts allowed? ");
+        maxClues = FindTargetDigit(7, "How many attempts allowed? ");
     }
 
     static void ResetPromptArea()
@@ -537,7 +545,7 @@ class Program
             Console.ForegroundColor = ConsoleColor.White;
             Console.Write(position + ": " + clueList[position - 1]);
             position++;
-        } while (position <= 6 && clueList[position - 1] != "");
+        } while (position <= 7 && clueList[position - 1] != "");
     }
 
     static void DrawControls()
