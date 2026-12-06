@@ -24,15 +24,10 @@ class PossibleNumber // Class for a possible number, including position on the s
         set { top = value; }
     }
 
-    // Constructors
-    public PossibleNumber(int newLeft, int newTop, bool isPossible) // Constructor given position and possiblity status
+    public PossibleNumber(int newLeft, int newTop, bool isPossible = true) // Constructor given position and possiblity status
     {
         left = newLeft;
         top = newTop;
         possible = isPossible;
-    }
-    public PossibleNumber(int newLeft, int newTop) : this(newLeft, newTop, true) // Constructor given position but no possiblity status
-    {
-        // Assume possibility is true if not given status
     }
 }
