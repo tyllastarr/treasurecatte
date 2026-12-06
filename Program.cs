@@ -7,8 +7,8 @@ class Program
     static NumberMatrix matrix = new NumberMatrix();
     static int numClues = 0;
     static int maxClues = 6;
-    static string[] clueList = new string[6];
-    static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63 });
+    static string[] clueList = new string[7];
+    static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63, 127 });
     static UiElement currentClues = new UiElement(6, 59, "CURRENT CLUES");
     static UiElement possibleNumbers = new UiElement(9, 31, "POSSIBLE NUMBERS");
     static UiElement controls = new UiElement(9, 40, "CONTROLS");
@@ -462,13 +462,13 @@ class Program
             matrix.SetPossible(i, true);
         }
 
-        for(int i = 0; i < 6; i++)
+        for(int i = 0; i < 7; i++)
         {
             clueList[i] = "";
         }
 
         numClues = 0;
-        maxClues = FindTargetDigit(6, "How many attempts allowed? ");
+        maxClues = FindTargetDigit(7, "How many attempts allowed? ");
     }
 
     static void ResetPromptArea()
