@@ -9,7 +9,7 @@ class Program
     static int maxClues = 6;
     static string[] clueList = new string[7];
     static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63, 127 });
-    static UiElement currentClues = new UiElement(6, 59, "CURRENT CLUES");
+    static UiElement currentClues = new UiElement(7, 59, "CURRENT CLUES");
     static UiElement possibleNumbers = new UiElement(9, 31, "POSSIBLE NUMBERS");
     static UiElement controls = new UiElement(9, 40, "CONTROLS");
     static UiElement percentDone = new UiElement(1, 13, "% TO OPEN");
@@ -537,7 +537,7 @@ class Program
             Console.ForegroundColor = ConsoleColor.White;
             Console.Write(position + ": " + clueList[position - 1]);
             position++;
-        } while (position <= 6 && clueList[position - 1] != "");
+        } while (position <= 7 && clueList[position - 1] != "");
     }
 
     static void DrawControls()
