@@ -8,7 +8,7 @@ class Program // Main class
     static NumberMatrix matrix = new NumberMatrix(); // Matrix of all the possibly numbers
     static int numClues = 0; // Number of clues used
     static int maxClues = 6; // Maximum number of clues
-    static string[] clueList = new string[6]; // List of clues
+    static string[] clueList = new string[7]; // List of clues
     static readonly ReadOnlyCollection<int> numFor100 = new ReadOnlyCollection<int>(new[] { 1, 3, 7, 15, 31, 63, 127 }); // List of maximum numbers for 100% completion, based on remaining clues
     static UiElement currentClues = new UiElement(6, 59, "CURRENT CLUES"); // UI element for the current clues, including height, width, and title
     static UiElement possibleNumbers = new UiElement(9, 31, "POSSIBLE NUMBERS"); // UI element for possible numbers, including height, width, and title
@@ -472,7 +472,7 @@ class Program // Main class
             matrix.SetPossible(i, true); // Make every combination possible
         }
 
-        for(int i = 0; i < 7; i++) // Clear every clue slot
+        for(int i = 0; i < clueList.Length; i++) // Clear every clue slot
         {
             clueList[i] = "";
         }
@@ -533,7 +533,7 @@ class Program // Main class
 
     static void DrawClues() // Draw the active clues in the left panel
     {
-        if (clueList[0] == "") // No clues
+        if (string.IsNullOrEmpty(clueList[0])) // No clues
         {
             return;
         }
@@ -547,7 +547,7 @@ class Program // Main class
             Console.ForegroundColor = ConsoleColor.White;
             Console.Write(position + ": " + clueList[position - 1]); // Draw the numbered clue
             position++;
-        } while (position <= 7 && clueList[position - 1] != "");
+        } while (position <= clueList.Length && !string.IsNullOrEmpty(clueList[position - 1]));
     }
 
     static void DrawControls() // Draw the keyboard command list
