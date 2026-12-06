@@ -1,11 +1,14 @@
 namespace TreasureCatte;
 
-class UiElement
+class UiElement // Class for a UI element, including height, width, title, and the full element as an array of strings
 {
-    private int height;
-    private int width;
-    private string title;
-    private string[] fullElement;
+    // Variables
+    private int height; // Height of UI element
+    private int width; // Width of UI element
+    private string title; // Title of UI element
+    private string[] fullElement; // Full element as an array of strings
+
+    // Properties with get and set methods
     public int Height
     {
         get { return height; }
@@ -27,6 +30,7 @@ class UiElement
         set { fullElement = value; }
     }
 
+    // Constructors
     public UiElement(int newHeight = 1, int newWidth = 1, string newTitle = "")
     {
         height = newHeight;
@@ -35,13 +39,14 @@ class UiElement
         fullElement = CreateElement();
     }
 
-    private string[] CreateElement()
+    // Methods
+    private string[] CreateElement() // Creates the full element as an array of strings, including borders and title
     {
-        int fullHeight = height + 2;
-        string[] output = new string[fullHeight];
+        int fullHeight = height + 2; // Add top and bottom borders to height value
+        string[] output = new string[fullHeight]; // Create output array
 
         // Title line
-        if (title == "") // Title is empty
+        if (title == "") // Title is empty, so create an unbroken line for the top border
         {
             output[0] = "┌";
             for (int i = 1; i <= width + 1; i++)
@@ -50,7 +55,7 @@ class UiElement
             }
             output[0] += "┐";
         }
-        else
+        else // Create top border with title
         {
             output[0] = "┌──"; // Two line elements before title starts
             output[0] += title;
