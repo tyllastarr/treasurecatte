@@ -22,14 +22,10 @@ class PossibleNumber
         set { top = value; }
     }
 
-    public PossibleNumber(int newLeft, int newTop, bool isPossible)
+    public PossibleNumber(int newLeft, int newTop, bool isPossible = true)
     {
         left = newLeft;
         top = newTop;
         possible = isPossible;
-    }
-    public PossibleNumber(int newLeft, int newTop) : this(newLeft, newTop, true)
-    {
-
     }
 }
