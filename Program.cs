@@ -210,6 +210,11 @@ class Program
     {
         try
         {
+            if (direction != 0 && numClues >= maxClues)
+            {
+                return;
+            }
+
             switch(direction) // Positive means greater than, negative means less than.  Zero should return an error.
             {
                 case 0:
@@ -427,7 +432,13 @@ class Program
             }
         }
 
-        double percent = (double)numFor100[maxClues - 1 - numClues] / count;
+        int attemptsRemaining = maxClues - numClues;
+        if (attemptsRemaining <= 0)
+        {
+            return 0;
+        }
+
+        double percent = (double)numFor100[attemptsRemaining - 1] / count;
 
         if (percent < 1)
         {
@@ -448,10 +459,7 @@ class Program
         if (numClues >= 0 && numClues < maxClues)
         {
             clueList[numClues] = newClue;
-            if (numClues < maxClues - 1)
-            {
-                numClues++;
-            }
+            numClues++;
         }
     }
 
