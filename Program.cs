@@ -127,7 +127,7 @@ class Program // Main class
                     }
                 }
 
-                AddClue("The combination is greater than " + lowerBound + " and less than " + upperBound + ".");
+                AddClue("The combination is greater than " + lowerBound + " and less than " + upperBound + "."); // Add the range clue
             }
         }
         catch (Exception e)
@@ -155,7 +155,7 @@ class Program // Main class
                     }
                 }
 
-                AddClue("One of the two digits is " + target + ".");
+                AddClue("One of the two digits is " + target + "."); // Add the target-digit clue
             }
         }
         catch (Exception e)
@@ -184,7 +184,7 @@ class Program // Main class
                                 matrix.SetPossible(i, false); // If not, mark false
                             }
                         }
-                        AddClue("The first digit is " + target + ", " + (target + 1) + ", or " + (target + 2) + ".");
+                        AddClue("The first digit is " + target + ", " + (target + 1) + ", or " + (target + 2) + "."); // Add the first-digit sequence clue
                         break;
                     case 2: // Second digit
                         for (int i = 10; i <= 99; i++) // Go through all numbers
@@ -194,7 +194,7 @@ class Program // Main class
                                 matrix.SetPossible(i, false); // If not, mark false
                             }
                         }
-                        AddClue("The second digit is " + target + ", " + (target + 1) + ", or " + (target + 2) + ".");
+                        AddClue("The second digit is " + target + ", " + (target + 1) + ", or " + (target + 2) + "."); // Add the second-digit sequence clue
                         break;
                     default:
                         throw new ArgumentOutOfRangeException("Error: Invalid digit placement.");
@@ -228,7 +228,7 @@ class Program // Main class
                             matrix.SetPossible(j, false); // If so, mark false
                         }
                     }
-                    AddClue("The combination is greater than " + guess + ".");
+                    AddClue("The combination is greater than " + guess + "."); // Add the greater-than clue
                     break;
                 case int i when i < 0: // Less than
                     for (int j = 10; j <= 99; j++) // Go through all numbers
@@ -238,7 +238,7 @@ class Program // Main class
                             matrix.SetPossible(j, false); // If so, mark false
                         }
                     }
-                    AddClue("The combination is less than " + guess + ".");
+                    AddClue("The combination is less than " + guess + "."); // Add the less-than clue
                     break;
             }
         }
@@ -248,85 +248,85 @@ class Program // Main class
         }
     }
 
-    static int FindMedian()
+    static int FindMedian() // Find the middle possible combination
     {
-        int numTrue = 0;
+        int numTrue = 0; // Count possible combinations
 
-        for (int i = 10; i <= 99; i++)
+        for (int i = 10; i <= 99; i++) // Go through all two-digit combinations
         {
-            if (matrix.GetPossible(i) == true)
+            if (matrix.GetPossible(i) == true) // Is this combination still possible?
             {
                 numTrue++;
             }
         }
 
-        int[] trueItems = new int[numTrue];
-        int index = 0;
+        int[] trueItems = new int[numTrue]; // Store possible combinations
+        int index = 0; // Track the next array position
 
-        for (int i = 10; i <= 99; i++)
+        for (int i = 10; i <= 99; i++) // Go through all two-digit combinations
         {
-            if (matrix.GetPossible(i) == true)
+            if (matrix.GetPossible(i) == true) // Is this combination still possible?
             {
                 trueItems[index] = i;
                 index++;
             }
         }
 
-        Array.Sort(trueItems);
-        int size = trueItems.Length;
-        int mid = size / 2;
+        Array.Sort(trueItems); // Sort possible combinations numerically
+        int size = trueItems.Length; // Get the number of possibilities
+        int mid = size / 2; // Find the middle array position
 
-        if (size % 2 != 0)
+        if (size % 2 != 0) // Is there an odd number of possibilities?
         {
-            return trueItems[mid];
+            return trueItems[mid]; // Use the exact middle value
         }
         else
         {
-            return trueItems[mid - 1];
+            return trueItems[mid - 1]; // Use the lower of the two middle values
         }
     }
 
-    static int FindDigitPlace()
+    static int FindDigitPlace() // Prompt for which digit is affected
     {
         do
         {
-            ResetPromptArea();
+            ResetPromptArea(); // Clear the prompt area
             Console.BackgroundColor = ConsoleColor.Black;
             Console.ForegroundColor = ConsoleColor.White;
             Console.SetCursorPosition(38, 20);
-            Console.Write("First or second digit?");
+            Console.Write("First or second digit?"); // Ask for the digit position
 
-            switch (Console.ReadKey(true).KeyChar)
+            switch (Console.ReadKey(true).KeyChar) // Read a digit key without echoing it
             {
-                case '1':
+                case '1': // First digit
                     validInput = true;
                     inputInt = 1;
                     break;
-                case '2':
+                case '2': // Second digit
                     validInput = true;
                     inputInt = 2;
                     break;
-                default:
+                default: // Invalid selection
                     validInput = false;
                     break;
             }
-        } while (validInput == false);
+        } while (validInput == false); // Repeat until a digit position is selected
 
         return inputInt;
     }
-    static int FindTargetDigit(int maxTarget = 9, string prompt = "Which digit?")
+    static int FindTargetDigit(int maxTarget = 9, string prompt = "Which digit?") // Prompt for a digit within a limit
     {
-        validInput = false;
+        validInput = false; // Require a valid numeric digit
 
         do
         {
-            ResetPromptArea();
-            Console.BackgroundColor = ConsoleColor.Black;
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.SetCursorPosition(38, 20);
-            Console.Write(prompt);
+            ResetPromptArea(); // Clear the prompt area
+            Console.BackgroundColor = ConsoleColor.Black; // Use a normal black background
+            Console.ForegroundColor = ConsoleColor.White; // Use white text
+            Console.SetCursorPosition(38, 20); // Position the prompt
+            Console.Write(prompt); // Display the supplied prompt
 
-            switch (Console.ReadKey(true).KeyChar)
+            switch (Console.ReadKey(true).KeyChar) // Read a digit key without echoing it
             {
                 case '0':
                     inputInt = 0;
@@ -363,141 +363,141 @@ class Program // Main class
                     break;
             }
 
-            if(inputInt <= maxTarget && inputInt >= 0)
+            if(inputInt <= maxTarget && inputInt >= 0) // Is the digit within the allowed range?
             {
                 validInput = true;
             }
 
-        } while (validInput == false);
+        } while (validInput == false); // Repeat until a valid digit is entered
 
-        return inputInt;
+        return inputInt; // Return the selected digit
     }
 
-    static int InputNumber(string prompt = "Please enter the number: ")
+    static int InputNumber(string prompt = "Please enter the number: ") // Prompt for a two-digit number
     {
-        string inputStr;
-        int inputInt;
+        string inputStr; // Raw text entered by the user
+        int inputInt; // Parsed number
 
-        validInput = false;
+        validInput = false; // Require a valid number
 
         do
         {
-            ResetPromptArea();
+            ResetPromptArea(); // Clear the prompt area
             Console.BackgroundColor = ConsoleColor.Black;
             Console.ForegroundColor = ConsoleColor.White;
             Console.SetCursorPosition(38, 20);
-            Console.Write(prompt);
-            inputStr = Console.ReadLine();
+            Console.Write(prompt); // Display the supplied prompt
+            inputStr = Console.ReadLine(); // Read the number as text
 
-            if(int.TryParse(inputStr, out inputInt))
+            if(int.TryParse(inputStr, out inputInt)) // Can the text be parsed as an integer?
             {
-                if(inputInt >= 10 && inputInt <= 99)
+                if(inputInt >= 10 && inputInt <= 99) // Is it a valid two-digit number?
                 {
                     validInput = true;
                 } 
             }
 
-        } while (validInput == false);
+        } while (validInput == false); // Repeat until a valid number is entered
 
-        return inputInt;
+        return inputInt; // Return the entered number
     }
 
-    static int InputDirection(string prompt = "Please enter the direction (L/G) ")
+    static int InputDirection(string prompt = "Please enter the direction (L/G) ") // Prompt for less-than or greater-than
     {
         do
         {
-            ResetPromptArea();
-            Console.BackgroundColor = ConsoleColor.Black;
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.SetCursorPosition(38, 20);
-            Console.Write(prompt);
+            ResetPromptArea(); // Clear the prompt area
+            Console.BackgroundColor = ConsoleColor.Black; // Use a normal black background
+            Console.ForegroundColor = ConsoleColor.White; // Use white text
+            Console.SetCursorPosition(38, 20); // Position the prompt
+            Console.Write(prompt); // Display the supplied prompt
 
-            switch (Console.ReadKey(true).KeyChar)
+            switch (Console.ReadKey(true).KeyChar) // Read the direction key without echoing it
             {
-                case 'L' or 'l':
+                case 'L' or 'l': // Less than
                     return -1;
-                case 'G' or 'g':
+                case 'G' or 'g': // Greater than
                     return 1;
             }
         } while (true);
     }
 
-    static int FindPercentDone()
+    static int FindPercentDone() // Estimate progress toward solving the combination
     {
-        int count = 0;
+        int count = 0; // Count possible combinations
 
-        for(int i = 10; i <= 99; i++)
+        for(int i = 10; i <= 99; i++) // Go through all two-digit combinations
         {
-            if(matrix.GetPossible(i) == true)
+            if(matrix.GetPossible(i) == true) // Is this combination still possible?
             {
                 count++;
             }
         }
 
-        int attemptsRemaining = maxClues - numClues;
-        if (attemptsRemaining <= 0)
+        int attemptsRemaining = maxClues - numClues; // Get the number of clues remaining
+        if (attemptsRemaining <= 0) // Are there no clues remaining?
         {
             return 0;
         }
 
-        double percent = (double)numFor100[attemptsRemaining - 1] / count;
+        double percent = (double)numFor100[attemptsRemaining - 1] / count; // Estimate completion percentage
 
-        if (percent < 1)
+        if (percent < 1) // Is the percentage below 100%?
         {
             return (int)(percent * 100);
         } else
         {
-            return 100;
+            return 100; // Cap the displayed percentage at 100%
         }
     }
 
-    static int FindNumAttempts()
+    static int FindNumAttempts() // Calculate attempts remaining
     {
         return maxClues - numClues;
     }
 
-    static void AddClue(string newClue)
+    static void AddClue(string newClue) // Store a clue and increment the clue count
     {
-        if (numClues >= 0 && numClues < maxClues)
+        if (numClues >= 0 && numClues < maxClues) // Is there room for another clue?
         {
-            clueList[numClues] = newClue;
+            clueList[numClues] = newClue; // Store the clue
             numClues++;
         }
     }
 
-    static void ResetMatrix()
+    static void ResetMatrix() // Restore all combinations and configure the attempt limit
     {
-        for (int i = 10; i < 100; i++)
+        for (int i = 10; i < 100; i++) // Go through all two-digit combinations
         {
-            matrix.SetPossible(i, true);
+            matrix.SetPossible(i, true); // Make every combination possible
         }
 
-        for(int i = 0; i < 7; i++)
+        for(int i = 0; i < 7; i++) // Clear every clue slot
         {
             clueList[i] = "";
         }
 
-        numClues = 0;
-        maxClues = FindTargetDigit(7, "How many attempts allowed? ");
+        numClues = 0; // Reset the clue count
+        maxClues = FindTargetDigit(7, "How many attempts allowed? "); // Prompt for the attempt limit
     }
 
-    static void ResetPromptArea()
+    static void ResetPromptArea() // Clear the prompt area
     {
-        Console.SetCursorPosition(38, 20);
-        Console.Write("                                         ");
+        Console.SetCursorPosition(38, 20); // Position the cursor over the prompt
+        Console.Write("                                         "); // Replace prompt text with spaces
     }
 
-    static void DrawUiElement(UiElement element, int left, int top)
+    static void DrawUiElement(UiElement element, int left, int top) // Draw one bordered UI element
     {
-        int currentTop;
-        int index;
+        int currentTop; // Track the current row
+        int index; // Track the current UI line
 
-        Console.SetCursorPosition(left, top);
-        Console.Write(element.FullElement[0]);
+        Console.SetCursorPosition(left, top); // Move to the element's top-left position
+        Console.Write(element.FullElement[0]); // Draw the top border
 
-        currentTop = top + 1;
+        currentTop = top + 1; // Start below the top border
 
-        for(index = 1; index < element.FullElement.Length; index++)
+        for(index = 1; index < element.FullElement.Length; index++) // Draw each remaining line
         {
             Console.SetCursorPosition(left, currentTop);
             Console.Write(element.FullElement[index]);
@@ -505,56 +505,56 @@ class Program // Main class
         }
     }
 
-    static void DrawNumbers()
+    static void DrawNumbers() // Draw the number matrix with possible and excluded values
     {
-        int median = FindMedian();
+        int median = FindMedian(); // Highlight the median possible combination
 
-        for(int i = 10; i <= 99; i++)
+        for(int i = 10; i <= 99; i++) // Go through all two-digit combinations
         {
-            if(i == median)
+            if(i == median) // Highlight the median possible combination
             {
                 Console.BackgroundColor = ConsoleColor.Yellow;
                 Console.ForegroundColor = ConsoleColor.Black;
-            } else if(matrix.GetPossible(i) == false)
+            } else if(matrix.GetPossible(i) == false) // Hide combinations eliminated by clues
             {
                 Console.BackgroundColor = ConsoleColor.Black;
                 Console.ForegroundColor = ConsoleColor.Black;
-            } else
+            } else // Draw a still-possible combination
             {
                 Console.BackgroundColor = ConsoleColor.Black;
                 Console.ForegroundColor = ConsoleColor.White;
             }
 
-            Console.SetCursorPosition(matrix.GetLeft(i), matrix.GetTop(i));
+            Console.SetCursorPosition(matrix.GetLeft(i), matrix.GetTop(i)); // Move to this number's grid position
 
-            Console.Write(i);
+            Console.Write(i); // Draw the number
         }
     }
 
-    static void DrawClues()
+    static void DrawClues() // Draw the active clues in the left panel
     {
         if (clueList[0] == "") // No clues
         {
             return;
         }
 
-        int position = 1;
+        int position = 1; // Start at the first clue row
 
         do
         {
-            Console.SetCursorPosition(2, position + 1);
+            Console.SetCursorPosition(2, position + 1); // Position the clue row
             Console.BackgroundColor = ConsoleColor.Black;
             Console.ForegroundColor = ConsoleColor.White;
-            Console.Write(position + ": " + clueList[position - 1]);
+            Console.Write(position + ": " + clueList[position - 1]); // Draw the numbered clue
             position++;
         } while (position <= 7 && clueList[position - 1] != "");
     }
 
-    static void DrawControls()
+    static void DrawControls() // Draw the keyboard command list
     {
         Console.BackgroundColor = ConsoleColor.Black;
         Console.ForegroundColor = ConsoleColor.White;
-        Console.SetCursorPosition(38, 12);
+        Console.SetCursorPosition(38, 12); // Position the odd-number command
         Console.Write("O: Odd Number");
         Console.SetCursorPosition(38, 13);
         Console.Write("E: Even Number");
@@ -572,7 +572,7 @@ class Program // Main class
         Console.Write("X: Exit");
     }
 
-    static void DrawPercentDone()
+    static void DrawPercentDone() // Draw the progress percentage
     {
         Console.BackgroundColor = ConsoleColor.Black;
         Console.ForegroundColor = ConsoleColor.White;
@@ -580,7 +580,7 @@ class Program // Main class
         Console.Write(FindPercentDone() + "%");
     }
 
-    static void DrawAttempts()
+    static void DrawAttempts() // Draw the attempts remaining
     {
         Console.BackgroundColor = ConsoleColor.Black;
         Console.ForegroundColor = ConsoleColor.White;
@@ -588,7 +588,7 @@ class Program // Main class
         Console.Write(FindNumAttempts() + " LEFT");
     }
 
-    static void DrawUi()
+    static void DrawUi() // Draw the complete console interface
     {
         Console.BackgroundColor = ConsoleColor.Black;
         Console.ForegroundColor = ConsoleColor.White;
@@ -610,17 +610,17 @@ class Program // Main class
         Console.Write("Created by Tyll'a");
     }
 
-    static void Main(string[] args)
+    static void Main(string[] args) // Run the program loop
     {
-        DrawUi();
-        ResetMatrix();
+        DrawUi(); // Draw the initial interface
+        ResetMatrix(); // Initialize the matrix and prompt for the attempt limit
         do
         {
-            DrawUi();
+            DrawUi(); // Redraw the interface after each action
 
-            inputChar = Char.ToUpper(Console.ReadKey(true).KeyChar);
+            inputChar = Char.ToUpper(Console.ReadKey(true).KeyChar); // Read and normalize the command
 
-            switch (inputChar)
+            switch (inputChar) // Dispatch the selected command
             {
                 case 'X': // Exit
                     exit = true;
@@ -654,11 +654,11 @@ class Program // Main class
                     GuessResult(InputDirection("Which direction?  (L)ess or (G)reater "), InputNumber("Please enter the number guessed: "));
                     break;
 
-                default:
+                default: // Ignore unrecognized commands
                     break;
 
             }
 
-        } while (exit == false);
+        } while (exit == false); // Continue until the exit command is selected
     }
 }
