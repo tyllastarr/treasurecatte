@@ -358,10 +358,11 @@ class Program
                     inputInt = 9;
                     break;
                 default:
+                    inputInt = -1; // Error value
                     break;
             }
 
-            if(inputInt <= maxTarget)
+            if(inputInt <= maxTarget && inputInt >= 0)
             {
                 validInput = true;
             }
